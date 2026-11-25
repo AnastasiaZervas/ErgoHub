@@ -18,12 +18,14 @@ public class BackendApplication {
 
     @Bean
     @Profile("!dev") // This bean will be used when not in dev profile
-    public JavaMailSender getJavaMailSender() {
+    public JavaMailSender getJavaMailSender(
+            @org.springframework.beans.factory.annotation.Value("${app.mail.username}") String username,
+            @org.springframework.beans.factory.annotation.Value("${app.mail.password}") String password) {
         JavaMailSenderImpl mailSender = new JavaMailSenderImpl();
         mailSender.setHost("smtp.gmail.com");
         mailSender.setPort(587);
-        mailSender.setUsername("you@example.com");
-        mailSender.setPassword("REDACTED");
+        mailSender.setUsername(username);
+        mailSender.setPassword(password);
         
         Properties props = mailSender.getJavaMailProperties();
         props.put("mail.transport.protocol", "smtp");
