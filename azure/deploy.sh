@@ -25,6 +25,8 @@ command_exists() {
     command -v "$1" >/dev/null 2>&1
 }
 
+: "${LETSENCRYPT_EMAIL:?set LETSENCRYPT_EMAIL to the address Lets Encrypt should contact}"
+
 # Check required tools
 echo -e "${YELLOW}📋 Checking required tools...${NC}"
 if ! command_exists az; then
@@ -91,7 +93,7 @@ metadata:
 spec:
   acme:
     server: https://acme-v02.api.letsencrypt.org/directory
-    email: you@example.com  # Your email for Let's Encrypt
+    email: ${LETSENCRYPT_EMAIL}
     privateKeySecretRef:
       name: letsencrypt-prod
     solvers:
