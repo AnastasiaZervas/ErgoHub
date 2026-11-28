@@ -52,3 +52,8 @@ jenkins-credentials.txt
 frontend/test-results/
 frontend/playwright-report/
 frontend/e2e/.auth/
+
+# Local coding-assistant settings
+.claude/
+CLAUDE.md
+CLAUDE.local.md
