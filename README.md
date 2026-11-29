@@ -1,5 +1,11 @@
 # ErgoHub
 
+[![CI](https://github.com/AnastasiaZervas/ErgoHub/actions/workflows/ci.yml/badge.svg)](https://github.com/AnastasiaZervas/ErgoHub/actions/workflows/ci.yml)
+![Java 21](https://img.shields.io/badge/Java-21-007396)
+![Spring Boot 3.4](https://img.shields.io/badge/Spring%20Boot-3.4-6DB33F)
+![React 19](https://img.shields.io/badge/React-19-61DAFB)
+![Licence: proprietary](https://img.shields.io/badge/licence-proprietary-lightgrey)
+
 ErgoHub is a freelance marketplace for the Greek market. Clients publish projects, freelancers apply with a cover letter and CV, and both sides talk in real time until the work is delivered and reviewed. Administrators approve accounts and projects and handle reports.
 
 The project started as coursework for a DevOps course at Harokopio University of Athens and has since been redesigned and extended: a Spring Boot API, a React single-page application, a role-aware AI assistant, and the deployment tooling around them.
