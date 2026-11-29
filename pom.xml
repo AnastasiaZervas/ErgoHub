@@ -10,10 +10,10 @@
     </parent>
     <groupId>dit.hua.gr</groupId>
     <artifactId>backend</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
-    <name>FreelanceProject</name>
-    <description>FreelanceProject</description>
-    <url/>
+    <version>1.0.0</version>
+    <name>ErgoHub</name>
+    <description>ErgoHub freelance marketplace API</description>
+    <url>https://github.com/AnastasiaZervas/ErgoHub</url>
     <licenses>
         <license/>
     </licenses>

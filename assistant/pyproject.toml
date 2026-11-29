@@ -1,6 +1,6 @@
 [project]
 name = "ergohub-assistant"
-version = "0.1.0"
+version = "1.0.0"
 description = "Role-aware AI assistant service for ErgoHub (FastAPI, SSE, MCP)"
 requires-python = ">=3.11"
 dependencies = [
