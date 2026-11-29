@@ -4,11 +4,17 @@ pipeline {
         nodejs 'Node 22'
     }
     environment {
-        DOCKER_IMAGE = "ergohub/freelance-frontend:${env.BUILD_NUMBER}"
+        DOCKER_IMAGE = "${env.DOCKERHUB_USERNAME}/freelance-frontend:${env.BUILD_NUMBER}"
         CI = 'true'
         GENERATE_SOURCEMAP = 'false'
     }
     stages {
+        stage('Check configuration') {
+            steps {
+                sh 'test -n "$DOCKERHUB_USERNAME" || { echo "Set the DOCKERHUB_USERNAME global variable in Jenkins"; exit 1; }'
+            }
+        }
+
         stage('Checkout') {
             steps {
                 echo '🔄 Checking out frontend code...'

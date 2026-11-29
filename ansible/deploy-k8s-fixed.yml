@@ -4,7 +4,15 @@
   connection: local
   gather_facts: false
   
+  vars:
+    docker_registry: "{{ lookup('env', 'DOCKERHUB_USERNAME') }}"
+
   tasks:
+    - name: Require the Docker Hub account that holds the images
+      ansible.builtin.assert:
+        that: docker_registry | length > 0
+        fail_msg: Set DOCKERHUB_USERNAME to the Docker Hub account that holds the freelance-backend image.
+
     - name: Create namespace
       kubernetes.core.k8s:
         name: freelance
@@ -52,7 +60,7 @@
         
     - name: Deploy Backend
       kubernetes.core.k8s:
-        src: ../kubernetes/backend-deployment.yml
+        definition: "{{ lookup('file', '../kubernetes/backend-deployment.yml') | replace('${DOCKERHUB_USERNAME}', docker_registry) | from_yaml_all | list }}"
         state: present
         
     - name: Deploy Frontend  

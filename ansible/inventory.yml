@@ -38,7 +38,8 @@ all:
     azure_region: "Italy North"
     
     # Docker Registry Configuration
-    docker_registry: ergohub
+    # Docker Hub account that holds the images, taken from the deployer's environment
+    docker_registry: "{{ lookup('env', 'DOCKERHUB_USERNAME') }}"
     azure_docker_registry: "{{ azure_acr_name }}.azurecr.io"
     
     # Docker Images (will be updated by Jenkins)

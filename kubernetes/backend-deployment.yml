@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
       - name: backend
-        image: ergohub/freelance-backend:latest  # Use Docker Hub image
+        image: ${DOCKERHUB_USERNAME}/freelance-backend:latest  # Docker Hub image, filled in at deploy time
         imagePullPolicy: IfNotPresent  # Pull from registry if not present locally
         ports:
         - containerPort: 8080

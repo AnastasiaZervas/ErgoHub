@@ -34,5 +34,7 @@ Jenkins is then available at http://localhost:8081. The initial password is prin
 | `docker-hub-credentials` | Username and password | Minikube pipelines |
 | `kubeconfig-secret` | Secret file | Minikube pipelines |
 
+   The Minikube pipelines also read the global environment variable `DOCKERHUB_USERNAME` (*Manage Jenkins, System, Global properties*): the Docker Hub account the images are pushed to and pulled from.
+
 3. Create a pipeline job from this repository and point *Script Path* at one of the files above.
 4. Replace the registry, resource group and cluster names with your own.

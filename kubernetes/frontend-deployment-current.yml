@@ -32,7 +32,7 @@ spec:
         app: frontend
     spec:
       containers:
-      - image: ergohub/freelance-frontend:v2
+      - image: ${DOCKERHUB_USERNAME}/freelance-frontend:v2
         imagePullPolicy: Always
         name: frontend
         ports:

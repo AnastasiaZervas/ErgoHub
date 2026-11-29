@@ -5,10 +5,16 @@ pipeline {
         jdk 'JDK 21 Linux'
     }
     environment {
-        DOCKER_IMAGE = "ergohub/freelance-backend:${env.BUILD_NUMBER}"
+        DOCKER_IMAGE = "${env.DOCKERHUB_USERNAME}/freelance-backend:${env.BUILD_NUMBER}"
         SPRING_PROFILES_ACTIVE = 'test'
     }
     stages {
+        stage('Check configuration') {
+            steps {
+                sh 'test -n "$DOCKERHUB_USERNAME" || { echo "Set the DOCKERHUB_USERNAME global variable in Jenkins"; exit 1; }'
+            }
+        }
+
         stage('Compile') {
             steps {
                 echo 'Compiling the backend application...'

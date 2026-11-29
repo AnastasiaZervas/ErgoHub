@@ -25,8 +25,10 @@ Playbooks that automate the deployment of ErgoHub to Docker, Kubernetes, Minikub
 ```bash
 cd ansible
 ansible-playbook -i inventory.yml deploy-docker.yml
-ansible-playbook -i inventory.yml deploy-kubernetes.yml
+DOCKERHUB_USERNAME=<your-docker-hub-user> ansible-playbook -i inventory.yml deploy-kubernetes.yml
 ```
+
+The cluster playbooks pull `freelance-backend` and `freelance-frontend` from the Docker Hub account in `DOCKERHUB_USERNAME` and stop with an error if it is not set.
 
 The Docker playbook expects `docker/.env` with a `JWT_SECRET`. It starts the default services only, not the optional Compose profiles. The cluster playbooks expect the `freelance-secrets` Secret to exist; see the [Kubernetes guide](../kubernetes/README.md).
 

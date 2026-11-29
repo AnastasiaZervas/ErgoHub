@@ -208,7 +208,7 @@
     - name: Ensure backend service exists
       kubernetes.core.k8s:
         kubeconfig: "{{ kubeconfig_path }}"
-        src: ../kubernetes/backend-deployment.yml
+        definition: "{{ lookup('file', '../kubernetes/backend-deployment.yml') | replace('${DOCKERHUB_USERNAME}/freelance-backend:latest', backend_image) | from_yaml_all | list }}"
         state: present
         
     - name: Ensure frontend service exists

@@ -1,5 +1,7 @@
 #!/bin/bash
 
+: "${DOCKERHUB_USERNAME:?set DOCKERHUB_USERNAME to the Docker Hub account that holds the images}"
+
 echo "🚀 Deploying Freelance Application to Kubernetes..."
 
 # Create namespace first
@@ -27,7 +29,7 @@ kubectl wait --for=condition=available --timeout=300s deployment/minio -n freela
 
 # Deploy backend
 echo "🔧 Deploying Backend..."
-kubectl apply -f backend-deployment.yml
+envsubst '${DOCKERHUB_USERNAME}' < backend-deployment.yml | kubectl apply -f -
 
 # Wait for backend to be ready
 echo "⏳ Waiting for backend to be ready..."

@@ -12,7 +12,7 @@ Manifests that run ErgoHub in the `freelance` namespace. They were written for a
 | `postgres-deployment.yml` | PostgreSQL and its service |
 | `minio-deployment.yml` | MinIO object storage |
 | `mailhog-deployment.yml` | MailHog mail capture |
-| `backend-deployment.yml` | API, using a Docker Hub image |
+| `backend-deployment.yml` | API, using the image `${DOCKERHUB_USERNAME}/freelance-backend` from Docker Hub |
 | `backend-deployment-azure.yml` | API, using an Azure Container Registry image |
 | `frontend-deployment.yml` | Web application |
 | `nginx-configmap.yml`, `nginx-k8s.conf` | nginx configuration for the frontend |
@@ -22,7 +22,7 @@ Manifests that run ErgoHub in the `freelance` namespace. They were written for a
 
 ## Before you deploy
 
-1. Build and push your own backend and frontend images, then update the `image` fields.
+1. Build and push your own backend and frontend images, and export `DOCKERHUB_USERNAME` with the Docker Hub account that holds them. `deploy.sh` fills it into `backend-deployment.yml` and stops if it is not set.
 2. Replace the host names in `ingress.yml` with your domain. The allowed browser origins are defined in the backend's security configuration, so add your domain there before building the image.
 3. Install an nginx ingress controller and cert-manager, and create a `letsencrypt-prod` ClusterIssuer. [azure/deploy.sh](../azure/deploy.sh) shows one way to do this.
 

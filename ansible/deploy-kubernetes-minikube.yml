@@ -9,6 +9,11 @@
     kubeconfig_path: "{{ lookup('env', 'KUBECONFIG') | default('~/.kube/config', true) }}"
   
   tasks:
+    - name: Require the Docker Hub account that holds the images
+      ansible.builtin.assert:
+        that: docker_registry | default('') | length > 0
+        fail_msg: Set DOCKERHUB_USERNAME to the Docker Hub account that holds the freelance-backend and freelance-frontend images.
+
     - name: Create namespace
       kubernetes.core.k8s:
         kubeconfig: "{{ kubeconfig_path }}"
@@ -77,7 +82,7 @@
               spec:
                 containers:
                 - name: backend
-                  image: "{{ backend_image | default('ergohub/freelance-backend:latest') }}"
+                  image: "{{ backend_image | default(docker_registry ~ '/freelance-backend:latest') }}"
                   imagePullPolicy: Always
                   ports:
                   - containerPort: 8080
@@ -135,7 +140,7 @@
               spec:
                 containers:
                 - name: frontend
-                  image: "{{ frontend_image | default('ergohub/freelance-frontend:latest') }}"
+                  image: "{{ frontend_image | default(docker_registry ~ '/freelance-frontend:latest') }}"
                   imagePullPolicy: Always
                   ports:
                   - containerPort: 80
@@ -162,7 +167,7 @@
     - name: Ensure backend service exists
       kubernetes.core.k8s:
         kubeconfig: "{{ kubeconfig_path }}"
-        src: ../kubernetes/backend-deployment.yml
+        definition: "{{ lookup('file', '../kubernetes/backend-deployment.yml') | replace('${DOCKERHUB_USERNAME}', docker_registry) | from_yaml_all | list }}"
         state: present
         
     - name: Ensure frontend service exists
@@ -208,7 +213,7 @@
           ✅ Minikube Deployment completed successfully!
           
           🐳 Images used:
-          - Backend: {{ backend_image | default('ergohub/freelance-backend:latest') }}
+          - Backend: {{ backend_image | default(docker_registry ~ '/freelance-backend:latest') }}
           - Frontend: {{ frontend_image | default('freelance-frontend:latest') }}
           
           📊 Pod Status:
