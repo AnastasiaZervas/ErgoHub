@@ -6,6 +6,10 @@ frontend/coverage/
 frontend/test-results/
 frontend/playwright-report/
 frontend/e2e/.auth/
+*.tsbuildinfo
+
+# Generated demo images (large PNGs)
+seed-assets/
 
 # Dependencies
 node_modules/
@@ -15,16 +19,25 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 
-# Environment and secrets
+# Environment and secrets; only the *.example templates are tracked
 .env
 *.env
 .env.*
 !.env.example
+!*.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
 *.kubeconfig
 ansible/.kubeconfig
 kubeconfig-jenkins-final
 kubernetes/secret.yml
 jenkins-credentials.txt
+
+# Local scripts that hold local passwords
+scripts/dev/seed_demo.py
 
 # Logs
 *.log
@@ -47,6 +60,7 @@ yarn-error.log*
 .claude/
 CLAUDE.md
 CLAUDE.local.md
+skills-lock.json
 
 # OS files
 .DS_Store
