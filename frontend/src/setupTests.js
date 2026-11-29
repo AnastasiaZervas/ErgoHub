@@ -3,7 +3,12 @@
 // expect(element).toHaveTextContent(/react/i)
 // learn more: https://github.com/testing-library/jest-dom
 import '@testing-library/jest-dom/vitest';
+import { configure } from '@testing-library/react';
 import { vi } from 'vitest';
+
+// Lazily loaded panels (the assistant) are compiled on first import. Under a full
+// parallel run that can take longer than the default 1 s of findBy and waitFor.
+configure({ asyncUtilTimeout: 5000 });
 
 // CRA applied src/__mocks__/react-router-dom automatically; Vitest does not.
 vi.mock('react-router-dom', () => import('./__mocks__/react-router-dom.jsx'));
