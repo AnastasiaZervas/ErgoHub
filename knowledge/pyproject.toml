@@ -1,6 +1,6 @@
 [project]
 name = "ergohub-knowledge"
-version = "0.1.0"
+version = "1.0.0"
 description = "Corpus checks and retrieval service for the ErgoHub knowledge base"
 requires-python = ">=3.11"
 dependencies = [
