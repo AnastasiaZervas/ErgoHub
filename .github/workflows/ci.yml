@@ -74,3 +74,23 @@ jobs:
 
       - run: pip install -e ".[dev]"
       - run: pytest -q
+
+  knowledge:
+    name: Knowledge service
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: knowledge/pyproject.toml
+
+      - run: pip install -e "knowledge[dev]"
+
+      # Corpus checks read the backend, frontend and MCP policy from the repository root;
+      # the retrieval tests start pgvector with Testcontainers on the runner's Docker.
+      - name: Test
+        run: pytest knowledge/tests -q

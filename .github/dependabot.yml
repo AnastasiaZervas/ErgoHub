@@ -16,7 +16,9 @@ updates:
         update-types: [minor, patch]
 
   - package-ecosystem: pip
-    directory: /assistant
+    directories:
+      - /assistant
+      - /knowledge
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
@@ -25,6 +27,7 @@ updates:
     directories:
       - /docker
       - /assistant
+      - /knowledge
     schedule:
       interval: monthly
 
