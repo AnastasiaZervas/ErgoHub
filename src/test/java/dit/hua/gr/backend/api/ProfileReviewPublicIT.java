@@ -154,17 +154,33 @@ class ProfileReviewPublicIT extends ApiTestBase {
 
     @Test
     void finalSigmaDoesNotGetPastTheCheck() throws Exception {
-        send(client, put("/api/me/client-profile"), "{\"displayName\":\"Κώστας Δήμου\"}")
+        send(client, put("/api/me/client-profile"), "{\"displayName\":\"Μάνθος Δήμου\"}")
                 .andExpect(status().isOk());
         makeProfile(other, "Ηλίας Μάνος");
 
         // LOWER keeps σ and ς apart, so a name compared through LOWER got past with a medial sigma at the end
-        send(freelancer, put("/api/me/profile"), profileJson("Κώστασ Δήμου", webCat.getSlug()))
+        send(freelancer, put("/api/me/profile"), profileJson("Μάνθοσ Δήμου", webCat.getSlug()))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.code").value("DISPLAY_NAME_TAKEN"));
         send(freelancer, put("/api/me/profile"), profileJson("ΗΛΊΑΣ ΜΆΝΟΣ", webCat.getSlug()))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.code").value("DISPLAY_NAME_TAKEN"));
+    }
+
+    @Test
+    void accentsAndLookalikeLettersDoNotGetPastTheProfileCheck() throws Exception {
+        makeProfile(other, "Σοφία Ρήγα");
+
+        for (String taken : new String[] {
+            "Σοφια Ρηγα",
+            "ΣΟΦΙΑ ΡΗΓΑ",
+            // Cyrillic с in place of the Latin c of a username
+            client.getUsername().replace('c', 'с')
+        }) {
+            send(freelancer, put("/api/me/profile"), profileJson(taken, webCat.getSlug()))
+                    .andExpect(status().isConflict())
+                    .andExpect(jsonPath("$.code").value("DISPLAY_NAME_TAKEN"));
+        }
     }
 
     @Test
