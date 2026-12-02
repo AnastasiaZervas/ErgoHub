@@ -1,0 +1,11 @@
+# Commits that only reformat code. GitHub's blame skips them; locally:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# style(frontend): format the code with Prettier
+fe68c0c39f9fb5be51c845214f56e179be351546
+# style(backend): format the Java code with Palantir Java Format
+565c03227b5fbb733e78db7afa32a9f27454dfc6
+# style(assistant): format the code with ruff format
+abfe5e5e0010fa9135261523f86aca196ed8a767
+# style(knowledge): format the code with ruff format
+0eae81a6ab036066c556788ae464cfe222d32a5a
